@@ -11,7 +11,6 @@ public class Main {
         cache.set(1,"devansh");
         cache.set(2,"tanuj");
         cache.set(3,"vedansh");
-
         System.out.println(cache.get(3));
         cache.set(2,"devu");
         cache.set(5,"vedu");

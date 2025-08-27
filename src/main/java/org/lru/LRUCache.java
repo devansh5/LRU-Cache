@@ -23,10 +23,14 @@ public class LRUCache<K, V> implements Cache<K, V> {
         CacheElement<K, V> cacheElement = new CacheElement<>(key, value);
         LinkedListNode<CacheElement<K, V>> node = new LinkedListNode<>(cacheElement);
         if (linkedListNodeMap.containsKey(key)) {
-            node = doublyLinkedList.moveToFront(node);
+            LinkedListNode<CacheElement<K,V>> existingNode = linkedListNodeMap.get(key);
+            existingNode.data.value = node.data.value;
+            node = doublyLinkedList.moveToFront(existingNode);
         } else {
+            System.out.println("Current Size of Cache :"+ size);
             if (linkedListNodeMap.size() == size) {
                 LinkedListNode<CacheElement<K, V>> removedLastNode = doublyLinkedList.removeLastNode();
+                System.out.println("Last Element Removed " + removedLastNode.data.key);
                 linkedListNodeMap.remove(removedLastNode.data.key);
             }
             doublyLinkedList.addFirst(node);
